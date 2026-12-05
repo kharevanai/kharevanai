@@ -9,7 +9,7 @@ allowed-tools:
 - Glob
 - Bash
 metadata:
-  version: "8.0.0-2026-12-05"
+  version: "8.1.0-2026-12-05"
 ---
 
 # Humanizer v8: pattern pass + statistical pass + detector loop
@@ -114,7 +114,8 @@ Van's five rules, always on (from his saved editing prompt):
 2. No default groups of three. Use one, two or four when the sentence needs it.
 3. The contrast formula ("It's not X, it's Y") once at most in the whole piece.
 4. No dramatic one liners ("Then everything changed.", "Here's the thing.").
-   Keep paragraphs flowing.
+   Keep paragraphs flowing. In Van voice, short lines that carry a fact,
+   decision or question stay; only short lines made for drama go (pattern 24).
 5. No empty profound sentences. Every sentence says something concrete.
 Change only what needs changing, and keep Van's words wherever they work. In igi mode (Step 0), or when the file lives under
 `IGI-Global/`, or the user says it is an IGI chapter, the IGI exceptions
@@ -162,7 +163,7 @@ sentence_mean will fail structurally; say so instead of padding.
 | burstiness | One short punch sentence plus one longer sentence with concrete detail per failing paragraph |
 | transition_density | Delete discourse markers. No synonym swaps. |
 | contrast_patterns | One allowed per piece. Rewrite the rest as direct positive statements (pattern 8) |
-| phrase_tells | Drop "this matters", corrective framing, "without sacrificing", temporal filler (patterns 38, 44, 45). One allowed. |
+| phrase_tells | Drop "matters because", corrective framing, "think of it as", "a X more than a Y", temporal filler, chatbot openers and closers (patterns 18, 44, 45). One allowed. |
 | mechanical_leftovers | Delete citation markup and utm tags, fill or flag placeholders (pattern 41). Ask Van for a missing name, never invent it. |
 | slop_words | Use the plain word ("use" not "leverage", "detailed" not "intricate"), or cut |
 | van_sentence_max | Split the sentence. Van rarely goes past two clauses. |
@@ -223,6 +224,8 @@ return only the final text plus the Layer 2 line.
 - Detector evidence and citations: `references/detector-evidence.md`
 - Worked examples: `example.md`
 - v8 changes and sources: `CHANGELOG.md`
+- Regression evals: `python3 evals/run_evals.py [--control evals/control]`.
+  Run after any edit to measure.py or slop-words.txt.
 - Research behind v7: humanizer-v6-upgrade-research-2026-10-10.md in Van's Project 60
 - blader/humanizer, github.com/blader/humanizer (patterns 24 to 32 as numbered in v3.1.0; upstream renumbered since, match patterns by name)
 - EQ-Bench slop-score, github.com/sam-paech/slop-score (contrast regexes, word list)

@@ -1,0 +1,1 @@
+I really love this team. We shipped the new onboarding flow last week, and the point wasn't speed, it was trust. Then we quietly cut setup time to 4 minutes. That's less a feature than a promise, and it's how you grow.

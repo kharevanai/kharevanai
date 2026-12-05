@@ -89,23 +89,30 @@ cluster gets reviewed on its `review` date; tell words fade as models change
   just, literally, honestly, simply, truly, inherently, quietly, genuinely.
   Cut when the sentence means the same without them.
 
-- **Claude 5 era** `[status: active | added: 2026-12 | era-sensitive: yes | review: 2027-06]`
-  deliberate, measured, thoughtful, meaningful, "looking ahead", "what comes
-  next", "adds another layer", "rather than merely/simply", "perhaps the
-  most", "arguably the most", "single most", "every single". Source: Graphite
-  AI tells study (Sept 2026), remio Opus 5.5 write up. Density check: two or
-  more in a paragraph.
+- **Claude Opus 5 era** `[status: active | added: 2026-12 | era-sensitive: yes | review: 2027-06]`
+  deliberate (26x human rate), measured (4.2x), steady (6x), "what comes
+  next" (28x), "looking ahead" (33x), "rather than merely" (160x), "less
+  like a X and more like" (105x), "matters because" (132x). Source:
+  Graphite, "AI Tells" (graphite.io/five-percent/research/ai-tells, opened
+  2026-12-05). Density check: two or more in a paragraph.
 - **GPT-6 era** `[status: active | added: 2026-12 | era-sensitive: yes | review: 2027-06]`
-  dependable, practical, steady, clearer, prioritize, universally, echoed,
-  "matters". Source: Graphite (dependable about 59x human), Wikipedia. Only
-  "dependable" is a hard fail in slop-words.txt; the rest are common human
-  words, so flag them only in clusters.
+  dependable (59x), practical (26x), meaningful (13x), "another dimension"
+  (117x), "not simply" (157x), "matters because" (357x), "distinction
+  matters" (never in human articles), "without requiring" (70x). Graphite.
+  Wikipedia's mid 2026 list adds challenge, clearer, echoed, foster,
+  leverage, multifaceted, prioritize, quietly, universally, with 8 to 20 word
+  sentences. Only "dependable" is a hard fail in slop-words.txt; the rest are
+  common human words, so flag them only in clusters.
+- **Gemini 3.1 era** `[status: active | added: 2026-12 | era-sensitive: yes | review: 2027-06]`
+  incredibly (18x), profound (25x), immense (22x), "ultimately this" (78x),
+  "furthermore the" (43x). Graphite.
 - **Temporal filler** `[status: active | added: 2026-12 | era-sensitive: no | review: 2027-06]`
   "In today's rapidly evolving landscape", "in an era where", "now more than
   ever". Delete.
 
-Era note (2026-12): avoid-ai-writing reports that "delve" and "tapestry" have
-fallen to the human rate in current model output, and Anthropic's Claude
+Era note (2026-12): SlopBench (Roongta, Gaddipati and Huynh, arXiv
+2609.33905, 18 models) puts the median model at or below the human rate for
+"delve" and "tapestry", and Anthropic's Claude
 Fable 5.1 prompting guide says its writing "has few stock phrases". A word
 list alone now catches old drafts and other vendors' models best. On current
 Claude text, look harder at mannered prose (33), staging (24 to 27, 34 to 36)
@@ -179,9 +186,9 @@ measure.py fails on any.
 Regular hyphens in compounds like "well-known" stay. Only ban dashes
 used as sentence punctuation.
 
-v8 note: dashes are now a historical tell. GPT-5.1, Claude Opus 5.5 and
-Gemini 3.1 nearly stopped using them (Graphite, Arize, 2026), and the new
-tell is the opposite: all periods and commas, every sentence 8 to 20 words.
+v8 note: dashes are fading as a tell. Wikipedia's mid 2026 entry says GPT-6
+text shows "much more period and comma usage and shorter sentences around a
+strict 8 to 20 word limit". So the new tell is the opposite of dashes.
 So do not turn every dash into a period. Pick the fix that fits: a comma, a
 colon, parentheses, or merge the two clauses into one longer sentence.
 
@@ -267,8 +274,12 @@ changed." or "Here's the thing." Keep paragraphs flowing. "That is the real win.
 "Let that sink in.", "Read that again.", a row of fragments ("No prior. No
 nostalgia."), every. single. day. Cut a closer that repeats the paragraph.
 Keep a short line only when it adds a new fact.
-Van gate: Van's own short lines carry facts ("Done.", "Want me to send it?").
-Those stay. Kill the ones that only ask the reader to feel something.
+Van gate (rule 4 scope): Van writes short, and that is his voice, not a
+tell. A short line that carries a fact, a decision or a question stays
+("Done.", "Sent it to Mike.", "Want me to send it?"). Cut a short line only
+when it exists to make the reader feel something ("Then everything
+changed.", "Here's the thing.", "Wild."). "Keep paragraphs flowing" means
+no fragments used as drama, not long sentences.
 
 **25. Sayings that sound deep.** Cut any line that sounds deep but says
 nothing, like "Unlock the transformational power of your authentic
@@ -340,14 +351,18 @@ the claim. State the claim.
 Give the real tradeoff with a fact, or cut.
 
 **38. Tradeoff free promises and novelty inflation.** "without sacrificing
-quality", "nobody talks about this", "coined a new approach". Cut or prove.
+quality", "without requiring", "without losing", "nobody talks about this".
+Graphite: "without requiring" 70x and "without losing" 22x for GPT-6. Judge
+by hand, the script does not count these: "migrated without losing any
+rows" is a concrete fact and stays. Cut only when no number or proof follows.
 
 **39. Speculative gap filling.** "is believed to have", "likely began",
 "probably drew on". Keep only when the source hedges the same way. *Weak alone.*
 
 **40. False agency and animate objects.** "the decision emerged", "the data
-whispers a warning", "the policy wants". Clark, Martin and Mahowald (arXiv
-2610.29162, Oct 2026) found this in all nine models they tested. Name who did
+whispers a warning", "the policy wants". Clark, Martin and Mahowald, "Why is
+AI-generated language so hard to understand?" (arXiv 2610.29162, Oct 2026)
+found more inanimate subjects with animate verbs in all nine models tested. Name who did
 it, or use a plain verb ("the data shows").
 
 **41. Mechanical leftovers.** Chat citation markup (`citeturn0search0`,
@@ -364,14 +379,16 @@ your own indirect speech, or quote and mark a short phrase.
 
 **44. Corrective framing.** The text tells the reader how to read a claim:
 "should be treated as X rather than Y", "does not establish", "should be
-distinguished from". Wikipedia's AI Cleanup editors log it as almost unseen
-before mid 2026. State the fact: "Local tradition says the stone floats."
+distinguished from". Wikipedia's Signs of AI writing calls it "verging on
+unheard-of" before mid 2026 (around the July GPT-5.6 release). State the fact: "Local tradition says the stone floats."
 
 **45. "Matters" flagging.** "This matters because", "Why X matters", "The
-distinction matters". Graphite measured it at 100x or more the human rate for
-GPT-6 and Claude. Drop the flag and keep the reason: "Latency compounds."
-measure.py counts 44, 45, "without sacrificing" (38) and temporal filler
-together as `phrase_tells`, one allowed.
+distinction matters". Graphite measured "matters because" at 357x the human
+rate for GPT-6 and 132x for Claude Opus 5; "distinction matters" never shows
+up in its human articles. Drop the flag and keep the reason: "Latency compounds."
+measure.py counts 44, 45, "less like a X and more like" and temporal filler
+together as `phrase_tells`, one allowed. A plain "this matters" with no
+"because" is not counted.
 
 **46. Stacked nouns.** "model evaluation pipeline reliability concerns".
 Unstack: "worries that the eval pipeline is unreliable". Reasoning tuned

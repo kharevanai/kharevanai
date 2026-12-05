@@ -66,6 +66,7 @@ VAN_SENTENCE_MAX = 25
 SLOP_WORDS_PER_1000 = 2.0
 # v8: Van's rule "use the contrast formula once at most in the whole piece".
 CONTRAST_ALLOWED = 1
+SHORT_TEXT_WORDS = 40
 
 _SLOP_FILE = os.path.join(os.path.dirname(__file__), "..", "references", "slop-words.txt")
 with open(_SLOP_FILE, encoding="utf-8") as _f:
@@ -74,6 +75,8 @@ with open(_SLOP_FILE, encoding="utf-8") as _f:
 # "Not X but Y" contrast family. First regex is v6's. The rest are ported
 # from sam-paech/slop-score js/regexes-stage1.js (EQ-Bench, commit 2025-11-22)
 # and catch the cross-sentence form ("It's not X. It's Y.") v6 missed.
+# v8 fix: v7 required a space in "It 's", so "It's Y" never matched, and the
+# comma form ("It's not X, it's Y") was not covered.
 _PRON = r"(?:it|they|this|that)"
 _BE = r"(?:is|are|was|were)"
 _BE_NEG = r"(?:is\s+not|are\s+not|was\s+not|were\s+not|isn't|aren't|wasn't|weren't)"
@@ -85,7 +88,7 @@ CONTRAST = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in (
     r"(?!when\b|while\b|which\b|who\b|where\b|if\b|that\b|as\b|because\b|although\b|though\b|until\b|unless\b|"
     r"here\b|there\b|then\b|my\b|we\b|i\b|you\b|he\b|she\b|they\b|it\s+seems\b|it\s+looks?\b|anything\b)",
     _START + r"(?:" + _PRON + r"\s+" + _BE + r"\s+not|" + _PRON + r"\s+" + _BE + r"n't|(?:it's|they're|that's)\s+not)\b"
-    r"[^.?!]{0,160}[.;:?!]\s*[\"'\u201d]?" + _PRON + r"\s+(?:" + _BE + r"|'s|'re)\b(?!\s+not\b)",
+    r"[^.?!,]{0,160}[.;:?!,]\s*[\"'\u201d]?" + _PRON + r"(?:\s+" + _BE + r"|'s|'re|\u2019s|\u2019re)\b(?!\s+not\b)",
     _START + r"[^.?!]{0,160}\bno\s+longer\b[^.;:?!]{0,160}[.;:?!]\s*" + _PRON + r"\s+" + _BE + r"\b(?!\s+not\b)",
     _START + r"[^.?!]*?\b(?:do|does|did)n't\b\s+(?:(?:\w+\s+){0,2})([a-z]{3,})\b[^.?!]*[.?!]\s*" + _PRON + r"\s+\1(?:ed|es|s|ing)?\b",
     _START + r"(?!he\b|she\b|i\b|you\b|we\b)" + _REPORTER + r"[^.?!]{0,160}?\b" + _BE_NEG + r"\b[^.?!]{0,160}[.;:?!]\s*[\"']?it(?:'s|\s+" + _BE + r")\b",
@@ -96,16 +99,27 @@ MECHANICAL = re.compile(
     r"citeturn\d|oaicite|\u3010\d+\u2020|utm_source=(?:chatgpt|openai|perplexity|claude)"
     r"|\[(?:Your Name|Name|Company|Company Name|Date|Insert[^\]]*)\]|\b20\d\d-XX-XX\b",
     re.IGNORECASE)
-# v8: 2026 phrase tells (patterns 44, 45). Graphite (Sept 2026) puts "matters"
-# flagging at 100x+ human rate; Wikipedia logs corrective framing from mid 2026.
+# v8: 2026 phrase tells (patterns 44, 45). Graphite "AI Tells": "matters
+# because" 357x (GPT-6) and 132x (Claude Opus 5), "less like a _ and more like"
+# 105x. Wikipedia logs corrective framing from mid 2026. Tradeoff phrases
+# ("without losing") are left to human judgment: too often concrete facts.
+# Also chatbot openers and closers (pattern 18) and soft contrast forms that the
+# no skill control eval slipped past ("a movement more than a class").
 PHRASE_TELLS = [re.compile(p, re.IGNORECASE) for p in (
-    r"\b(?:this|that|it|which|here's why \w+|why \w+(?: \w+)?|the (?:distinction|difference|nuance|detail))\s+matters\b",
-    r"\bshould be (?:treated|understood|read|seen|viewed|distinguished)\b[^.?!]{0,120}?\b(?:rather than|from)\b",
-    r"\bless (?:a|an) \w+(?: \w+)? (?:and )?more (?:a|an) \b",
-    r"\bwithout (?:sacrificing|compromising|losing)\b",
+    r"\bmatters (?:because|more than)\b",
+    r"\b(?:distinction|difference|nuance) matters\b",
+    r"\bshould be (?:treated|understood|read|seen|viewed|distinguished)\b[^.?!]{0,120}?(?:\brather than\b|\bfrom\b|,\s*not\b)",
+    r"\bthink of (?:it|this|them) as\b",
+    r"\b(?:a|an) \w+ more than (?:a|an) \w+",
+    r"\bless (?:a|an) \w+ than (?:a|an)\b",
+    r"\bmore than (?:a|an|just a|just an) (?:typical|simple|mere|ordinary)\b",
+    r"\bI hope (?:this|you're|you are)\b[^.?!]{0,30}\bwell\b",
+    r"\bI (?:just )?wanted to (?:reach out|touch base|follow up)\b",
+    r"\blet me know if you(?:'d| would) like\b",
+    r"\bless like (?:a|an)\b[^.?!]{1,60}?\band more like\b",
     r"\bin today's (?:rapidly |ever[- ])?(?:evolving|changing|fast-paced)\b",
 )]
-PHRASE_TELLS_ALLOWED = 1
+PHRASE_TELLS_ALLOWED = 1  # one slip per piece, matching the contrast cap
 
 DASH_AS_PUNCT = re.compile(r"—|–|(?<=\w)\s+-\s+(?=\w)")
 
@@ -267,6 +281,11 @@ def measure(text, mode="auto", van=False, author_text=None):
         "target": list(mean_range),
         "pass": mean_range[0] <= mean_len <= mean_range[1],
     }
+    # v8: a mean over a handful of sentences says nothing ("Done. Sent it to
+    # Mike." is Van's real voice). Under SHORT_TEXT_WORDS, report only.
+    if total_words < SHORT_TEXT_WORDS:
+        report["metrics"]["sentence_mean"]["report_only"] = "short text"
+        report["metrics"]["sentence_mean"]["pass"] = True
 
     # 2. Burstiness
     # Email mode: bullet-heavy emails structurally cannot have 26+ word sentences
@@ -333,6 +352,13 @@ def measure(text, mode="auto", van=False, author_text=None):
     author_words = set(re.findall(r"[a-z']+", author_text.lower())) if author_text else set()
     slop_found = [t for t in tokens if t in SLOP_WORDS and t not in author_words]
     slop_allowed = 0 if van else max(1, int(total_words / 1000.0 * SLOP_WORDS_PER_1000))
+    # v8: rule "keep my words wherever they already work". Report only: which
+    # of the author's own watched words the rewrite dropped.
+    if author_text:
+        report["metrics"]["author_words_dropped"] = {
+            "found": sorted({w for w in author_words if w in SLOP_WORDS} - set(tokens)),
+            "report_only": True, "pass": True,
+        }
     report["metrics"]["slop_words"] = {
         "count": len(slop_found), "found": sorted(set(slop_found)),
         "exempt_author_words": sorted({t for t in tokens if t in SLOP_WORDS and t in author_words}),
@@ -396,6 +422,7 @@ def measure(text, mode="auto", van=False, author_text=None):
         "count": len(mech), "found": sorted(set(mech))[:5], "pass": not mech,
     }
     tells = [m.group(0) for rx in PHRASE_TELLS for m in rx.finditer(prose)]
+    tells += [m.group(0) for m in re.finditer(r"(?im)^#+\s*why\b[^\n]{1,60}\bmatters?\s*$", raw_text)]
     report["metrics"]["phrase_tells"] = {
         "count": len(tells), "examples": tells[:5],
         "allowed": PHRASE_TELLS_ALLOWED, "pass": len(tells) <= PHRASE_TELLS_ALLOWED,
@@ -436,12 +463,21 @@ FACT_CODE = re.compile(r"`([^`]+)`")
 FACT_NUMBER = re.compile(r"\$?\d[\d,]*(?:\.\d+)?%?")
 
 
+UTM_PARAM = re.compile(r"([?&])utm_[a-z]+=[^&\s#]*&?", re.IGNORECASE)
+
+
+def clean_url(url):
+    """Drop utm_* tracking params: removing them (pattern 41) is not losing a fact."""
+    url = UTM_PARAM.sub(lambda m: m.group(1), url)
+    return url.rstrip("?&")
+
+
 def extract_facts(text):
     facts = []
     rest = text
     for rx in (FACT_URL, FACT_EMAIL):
         for m in rx.findall(rest):
-            facts.append(m.rstrip(".,;:"))
+            facts.append(clean_url(m.rstrip(".,;:")) if m.startswith("http") else m.rstrip(".,;:"))
         rest = rx.sub(" ", rest)
     facts += FACT_HANDLE.findall(rest)
     facts += ["`" + c + "`" for c in FACT_CODE.findall(rest)]

@@ -1,5 +1,29 @@
 # Changelog
 
+## 8.1.0 (2026-12-05), audit fixes
+
+- Rule 4 scope: in Van voice, short lines with a fact, decision or question
+  stay; only drama lines go. Fixes the clash with the voiceprint.
+- phrase_tells tightened: plain "this matters" and "without losing" no longer
+  count ("migrated without losing any rows" is a fact). Added "think of it
+  as", "a X more than a Y", "less a X than a Y", corrective framing with
+  ", not", and chatbot openers and closers.
+- Citations checked by hand on 2026-12-05: Graphite "AI Tells", arXiv
+  2610.29162, Wikipedia Signs of AI writing (raw), SlopBench arXiv
+  2609.33905. Figures corrected (steady and measured are Claude Opus 5, not
+  GPT-6). Removed two claims no source backed (Claude superlatives, "adds
+  another layer").
+- Bug fixes in measure.py: the contrast regex from v7 never matched "It's Y"
+  (it wanted "It 's"), so "It's not X. It's Y." slipped through; comma form
+  added. sentence_mean is report only under 40 words. Removing utm tags no
+  longer fails fact_survival.
+- New `author_words_dropped` report with `--author-draft`.
+- New evals/: 5 cases, 3 human texts that must pass, and a no skill control
+  (plain "make this sound less like AI" edit by a fresh model). Result: all
+  pass; the control still fails 3 of 5 (contrast in soft form, chatbot
+  opener, unfilled placeholder, slop words) and changed Van's own "delve".
+
+
 ## 8.0.0 (2026-12-05)
 
 Built on v7.0.0. Research from four places: the web, Van's Notion, Van's

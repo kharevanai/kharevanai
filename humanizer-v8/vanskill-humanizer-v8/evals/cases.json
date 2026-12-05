@@ -1,0 +1,98 @@
+{
+  "note": "Each case: input must FAIL on the listed metrics; reference must ALL PASS. Human controls must ALL PASS (false positive guard).",
+  "cases": [
+    {
+      "id": "e1_van_email",
+      "flags": [
+        "--van",
+        "--mode",
+        "email"
+      ],
+      "input": "Hi Mike,\n\nI hope this email finds you well! I wanted to reach out about the workshop. It's not just a workshop. It's a transformative journey for students. We will delve into grounded AI and build a robust system that cites its sources. This matters because students need it. It's not a class, it's a movement. The distinction matters.\n\nLet me know if you'd like to learn more!",
+      "expect_fail": [
+        "contrast_patterns",
+        "slop_words",
+        "phrase_tells"
+      ],
+      "reference": "Hi Mike,\n\nKevin said you might want a guest session for your course. I run a 60 minute workshop where students build an AI system that cites its sources. It fits a methods class well.\n\nWant me to send the outline?"
+    },
+    {
+      "id": "e2_linkedin_drama",
+      "flags": [
+        "--van",
+        "--mode",
+        "email"
+      ],
+      "input": "I genuinely love this team. We shipped the new onboarding flow last week. It's not about speed. It's about trust. Then everything changed. We quietly cut setup time to 4 minutes. It's not a feature. It's a promise. That's how you unlock growth.",
+      "expect_fail": [
+        "contrast_patterns",
+        "slop_words"
+      ],
+      "reference": "Proud of this team. Last week we shipped the new onboarding flow and cut setup time to 4 minutes. Support tickets on setup dropped right after."
+    },
+    {
+      "id": "e3_mechanical",
+      "flags": [
+        "--mode",
+        "email"
+      ],
+      "input": "Hi [Your Name],\n\nThe report is attached citeturn0search0. Full data is at https://example.com/data?utm_source=chatgpt.com and the Q3 total was 4,200 units.",
+      "expect_fail": [
+        "mechanical_leftovers"
+      ],
+      "reference": "Hi Priya,\n\nThe report is attached. Full data is at https://example.com/data and the Q3 total was 4,200 units."
+    },
+    {
+      "id": "e4_framing",
+      "flags": [
+        "--mode",
+        "email"
+      ],
+      "input": "The stone is said to float. Claims of levitation should be treated as religious tradition rather than archaeological fact. The distinction matters for visitors.",
+      "expect_fail": [
+        "phrase_tells"
+      ],
+      "reference": "Local tradition says the stone floats. No survey has tested the claim."
+    },
+    {
+      "id": "e5_author_draft",
+      "flags": [
+        "--van",
+        "--mode",
+        "email",
+        "--author-draft"
+      ],
+      "source": "I like to delve into old code before I touch it. Helps me see the traps.",
+      "input": "I like to delve into old code before I touch it. It helps me see the traps.",
+      "expect_fail": [],
+      "reference": "I like to delve into old code before I touch it. It helps me see the traps."
+    }
+  ],
+  "human_controls": [
+    {
+      "id": "h1_concrete_tradeoff",
+      "flags": [
+        "--mode",
+        "email"
+      ],
+      "text": "We moved the orders table to the new cluster without losing any rows. This matters to the finance team, so I checked the totals twice. Honestly, it went fine."
+    },
+    {
+      "id": "h2_van_short",
+      "flags": [
+        "--van",
+        "--mode",
+        "email"
+      ],
+      "text": "Done. Sent it to Mike. Want me to ping Sara too?"
+    },
+    {
+      "id": "h3_one_contrast",
+      "flags": [
+        "--mode",
+        "email"
+      ],
+      "text": "The bug was not in the parser. It was in the cache layer, which kept stale tokens for an hour. I added a TTL of 60 seconds and the errors stopped."
+    }
+  ]
+}
