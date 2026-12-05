@@ -216,6 +216,7 @@ return only the final text plus the Layer 2 line.
 
 ## Reference
 
+- Van's editing prompt, verbatim: `references/van-editing-prompt.md`
 - Pattern catalogs: `references/pattern-catalogs.md`
 - Van voice: `references/van-voiceprint.md`
 - Slop words: `references/slop-words.txt` (review 2027-04)
