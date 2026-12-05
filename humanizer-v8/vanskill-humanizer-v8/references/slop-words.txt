@@ -1,0 +1,86 @@
+# Slop words, loaded by scripts/measure.py. One word per line, source after the #.
+# Sources (opened 2026-10-10):
+#   slop-score   github.com/sam-paech/slop-score data/slop_list.json (last commit 2025-11-22).
+#                Fiction heavy list (names, "nodded"); only nonfiction entries kept here.
+#   liang2024    Liang et al., ICML 2024: per-sentence rise in ICLR 2024 reviews
+#                (commendable 9.8x, meticulous 34.7x, intricate 11.2x).
+#   v6           carried from v6 pattern-catalogs watchlist.
+# Van's own chat history (617 messages, mined 2026-10-10) uses none of these words.
+# review: 2027-04. Words fade per model generation (Kobak 2025). Recheck then, drop dead ones.
+delve        # slop-score
+delves       # slop-score
+delved       # slop-score
+delving      # slop-score
+tapestry     # slop-score
+intricate    # slop-score, liang2024
+intricacies  # slop-score
+meticulous   # slop-score, liang2024
+meticulously # slop-score
+commendable  # liang2024
+underscore   # slop-score
+underscores  # slop-score
+pivotal      # slop-score, v6
+nuanced      # slop-score
+multifaceted # slop-score
+seamless     # slop-score, v6
+seamlessly   # v6
+robust       # slop-score, v6
+navigate     # slop-score
+navigating   # slop-score
+resonate     # slop-score
+resonates    # slop-score
+bustling     # slop-score
+vibrant      # slop-score, v6
+profound     # slop-score, v6
+profoundly   # slop-score
+unwavering   # slop-score
+enduring     # slop-score
+fostering    # slop-score, v6
+enhance      # slop-score
+crucial      # slop-score, v6
+crucially    # slop-score
+paramount    # slop-score
+holistic     # slop-score
+interplay    # slop-score
+transformative # slop-score
+streamline   # slop-score
+moreover     # slop-score, v6
+furthermore  # slop-score, v6
+nestled      # slop-score, v6
+intertwined  # slop-score
+indelible    # slop-score, v6
+palpable     # slop-score
+insights     # slop-score
+testament    # v6
+boasts       # v6
+showcasing   # v6
+groundbreaking # v6
+renowned     # v6
+breathtaking # v6
+leverage     # v6 (voiceprint avoid list)
+landscape    # v6 ("evolving landscape")
+additionally # v6
+notably      # v6
+# v8 additions (2026-12-05). Source: Van's saved editing prompt ("Favorite AI words", screenshot 2026-12).
+genuinely    # van-prompt-2026-12
+quietly      # van-prompt-2026-12
+elevate      # van-prompt-2026-12
+elevates     # van-prompt-2026-12
+elevated     # van-prompt-2026-12
+unlock       # van-prompt-2026-12
+unlocks      # van-prompt-2026-12
+unlocking    # van-prompt-2026-12
+# v8 web research (2026-12-05). Only high ratio words go here; common words
+# Graphite also flags (practical, steady, clearer, measured, deliberate) live
+# in the pattern-catalogs watchlist as density checks, not hard fails.
+underscored  # wikipedia watchlist, Kobak 2025 (underscores r=10.9)
+showcase     # wikipedia watchlist, Kobak 2025
+showcases    # wikipedia watchlist
+bolstered    # wikipedia watchlist
+garner       # wikipedia watchlist
+garnered     # wikipedia watchlist
+orchestrate  # slop guard, graphite
+dependable   # graphite 2026-09 (GPT-6 era, ~59x)
+unprecedented # graphite (older Claude hype)
+revolutionary # graphite (older Claude hype)
+invaluable   # graphite (older Claude hype)
