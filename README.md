@@ -1,112 +1,27 @@
-<div align="center">
-
-<img src="./assets/robot.gif" alt="" width="640" />
-
-<br/>
-<br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=SF+Pro+Display&weight=600&size=32&pause=1200&color=0071E3&center=true&vCenter=true&width=720&height=50&lines=Hi%2C+I'm+Van+Khare;AI+engineer+%26+builder;Shipping+39%2B+projects+in+parallel;Always+automating+something" alt="" />
-
-<br/>
-
 <p>
-  <i style="color:#86868b;">Building at the edge of AI, automation, and product craft.</i>
+  <a href="https://www.oreilly.com/radar/i-let-an-ai-agent-run-40-experiments-while-i-slept/"><img align="left" src="https://img.shields.io/badge/O%27Reilly-D3002D?style=flat-square&logo=oreilly&logoColor=white" alt="O'Reilly"></a>
+  <a href="https://aijourn.com/when-ai-fights-instead-of-humans/"><img align="left" src="https://img.shields.io/badge/AI_Journal-24292F?style=flat-square&logo=readdotcv&logoColor=white" alt="AI Journal"></a>
+  <a href="https://www.salesforce.com/trailblazer/vkhare"><img align="right" src="https://img.shields.io/badge/Trailhead-00A1E0?style=flat-square&logo=salesforce&logoColor=white" alt="Trailhead"></a>
+  <a href="https://orcid.org/0009-0000-8765-9091"><img align="right" src="https://img.shields.io/badge/ORCID-A6CE39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="https://vkhare.online"><img align="right" src="https://img.shields.io/badge/Website-24292F?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik0xMiAyYTE0LjUgMTQuNSAwIDAgMCAwIDIwIDE0LjUgMTQuNSAwIDAgMCAwLTIwIi8%2BPHBhdGggZD0iTTIgMTJoMjAiLz48L3N2Zz4%3D&logoColor=white" alt="Website"></a>
+  <a href="https://linkedin.com/in/kharevanai"><img align="right" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjAuNDQ3IDIwLjQ1MmgtMy41NTR2LTUuNTY5YzAtMS4zMjgtLjAyNy0zLjAzNy0xLjg1Mi0zLjAzNy0xLjg1MyAwLTIuMTM2IDEuNDQ1LTIuMTM2IDIuOTM5djUuNjY3SDkuMzUxVjloMy40MTR2MS41NjFoLjA0NmMuNDc3LS45IDEuNjM3LTEuODUgMy4zNy0xLjg1IDMuNjAxIDAgNC4yNjcgMi4zNyA0LjI2NyA1LjQ1NXY2LjI4NnpNNS4zMzcgNy40MzNjLTEuMTQ0IDAtMi4wNjMtLjkyNi0yLjA2My0yLjA2NSAwLTEuMTM4LjkyLTIuMDYzIDIuMDYzLTIuMDYzIDEuMTQgMCAyLjA2NC45MjUgMi4wNjQgMi4wNjMgMCAxLjEzOS0uOTI1IDIuMDY1LTIuMDY0IDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D&logoColor=white" alt="LinkedIn"></a>
+</p>
+<br clear="all">
+
+<p align="center">
+  <img src="media/card.png" width="100%"
+       alt="Van. System designer. Speaker. AI agent builder. Teaches like you are five. Learns like a scholar. Spoke at Dreamforce 2026. Wrote for O'Reilly Radar. Best Paper, IEMTRONICS 2025.">
 </p>
 
-<br/>
+<!-- GitHub also shows its own green calendar right under this README -->
+<p align="center">
+  <img src="https://ghchart.rshah.org/40c463/kharevanai" width="100%" alt="My GitHub contributions, day by day">
+</p>
 
-<a href="https://vkhare.online/"><img src="https://img.shields.io/badge/%20Website-0a0a0a?style=for-the-badge&labelColor=0a0a0a&color=0071E3" /></a>
-&nbsp;
-<a href="https://www.linkedin.com/in/vankhareai/"><img src="https://img.shields.io/badge/%20LinkedIn-0a0a0a?style=for-the-badge&labelColor=0a0a0a&color=0071E3" /></a>
-&nbsp;
-<a href="mailto:khare.van08@gmail.com"><img src="https://img.shields.io/badge/%20Email-0a0a0a?style=for-the-badge&labelColor=0a0a0a&color=0071E3" /></a>
+<p align="center">
+  <img src="media/highlights.png" width="100%" alt="Talks and workshops: Dreamforce 2026 (Session 2240), AI Summit New York (December 2026), RSAC 365 webcast (349 attendees), AIAI GenAI Summit (Silicon Valley), AIAI Agentic AI Summit (Los Angeles), AIAI Agentic AI Summit (Boston), LLMday (New York), NOVA (Carnegie Mellon), Guest lecture (ACM@UC), Guest lecture (University at Buffalo), DivHacks workshop (Rated 4.75 of 5). Hackathons judged: NASA Space Apps 2026 (123 projects scored), HackMIT 2026 (MIT), HackHarvard 2026 (Harvard), HackPrinceton 2026 (Princeton), UC Berkeley AI Hackathon (1,300+ hackers), DivHacks 2026 (Columbia), MHacks 26 (Michigan), NOVA 2026 (Carnegie Mellon). Writing and reviews: O&#39;Reilly Radar (June 2026), The AI Journal (May 2026), Research papers (10+ written), Peer reviews (70 in 2 years). Credentials: Best Paper (IEMTRONICS 2025), Salesforce (16x certified), MS Computer Science (CSUF, 2019), AI4ALL and Techbridge (Mentor), AIVA accelerator (2 startups mentored).">
+</p>
 
-<br/>
-<br/>
-
-</div>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0a0a0a&height=1&section=header" />
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=ffffff&height=1&section=header" alt="" />
-</picture>
-
-<br/>
-
-<div align="center">
-
-### About
-
-<table>
-<tr>
-<td>
-
-🤖 &nbsp; Building AI tooling, automation stacks, and writing about what I learn  
-🧠 &nbsp; Deep on Claude Code automation, agent orchestration, token efficiency  
-📜 &nbsp; Working on an EB1A extraordinary ability petition while shipping in public  
-✉️ &nbsp; Open to collaborations on AI infra, dev tools, and writing
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-### Stack
-
-<img src="https://skillicons.dev/icons?i=python,ts,js,nodejs,nextjs,react,tailwind,postgres,docker,git,github,vscode,vercel,notion&theme=dark" />
-
-<br/>
-<br/>
-
-### Stats
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=kharevanai&show_icons=true&theme=transparent&include_all_commits=true&count_private=true&hide_border=true&title_color=0071E3&text_color=f5f5f7&icon_color=0071E3&ring_color=0071E3" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kharevanai&layout=compact&theme=transparent&hide_border=true&langs_count=8&title_color=0071E3&text_color=f5f5f7" />
-
-<br/>
-<br/>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=kharevanai&theme=transparent&hide_border=true&background=0a0a0a00&stroke=0071E3&ring=0071E3&fire=0071E3&currStreakNum=f5f5f7&sideNums=f5f5f7&currStreakLabel=0071E3&sideLabels=86868b&dates=86868b" />
-
-<br/>
-<br/>
-
-<img src="https://github-profile-trophy.vercel.app/?username=kharevanai&theme=matrix&no-frame=true&row=1&column=7&margin-w=8&margin-h=8" />
-
-<br/>
-<br/>
-
-### Activity
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=kharevanai&bg_color=0a0a0a&color=0071E3&line=0071E3&point=f5f5f7&area=true&hide_border=true&custom_title=Contribution%20Activity&title_color=f5f5f7" />
-
-<br/>
-<br/>
-
-### Snake
-
-<img src="https://raw.githubusercontent.com/kharevanai/kharevanai/output/github-contribution-grid-snake-dark.svg" alt="" />
-
-<br/>
-<br/>
-
-</div>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=ffffff15&height=1&section=header" />
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=00000015&height=1&section=header" alt="" />
-</picture>
-
-<br/>
-
-<div align="center">
-
-<img src="https://komarev.com/ghpvc/?username=kharevanai&style=flat-square&color=0071E3&label=Profile+Views&labelColor=0a0a0a" alt="" />
-
-<br/>
-<br/>
-
-<sub><i style="color:#86868b;">"Build in public. Ship every day. Automate everything else."</i></sub>
-
-</div>
+<p align="center">
+  <img src="media/stack.png" width="100%" alt="Tools I build with: Python, TypeScript, JavaScript, Node.js, Swift, React, Next.js, Tailwind, PostgreSQL, SQLite, Docker, Git, GitHub, Cloudflare, Vercel, Notion, Salesforce, Claude, OpenAI, Gemini, ElevenLabs, Hostinger.">
+</p>
