@@ -24,6 +24,17 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
+      # Runner game: the boy in the blue cap runs under the grid, squares pop out as coins (Van, 2026-12-17)
+      - name: Check out the runner script
+        uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Generate runner game
+        run: PERSON=src/.github/runner/cap-boy.svgpart node src/.github/runner/runner.mjs --fetch kharevanai dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
