@@ -96,7 +96,8 @@ function flipBook() {
 
 function svg(cal, mode) {
   const t = THEMES[mode], weeks = cal.weeks, W = weeks.length * STEP;
-  const gridH = 7 * STEP, groundY = gridH + 76; // he is 60 px tall; at the top of a hop his hair touches the grid
+  const reaches = !!PERSON && PERSON.includes('class="up"'); // the boy punches up with his hand
+  const gridH = 7 * STEP, groundY = gridH + (reaches ? 98 : 76); // at the top of a hop the hand (or the hair) touches the grid
   const runEnd = 90; // percent of the loop when he leaves on the right
   const at = (x) => f(((x + 30) / (W + 60)) * runEnd); // percent when his middle is at x
   let css = '', cells = '', coins = '', jumps = [];
@@ -118,6 +119,10 @@ function svg(cal, mode) {
   let hop = '0%{transform:translateY(0)}';
   for (const p of jumps) hop += `${f(p - 0.9)}%{transform:translateY(0)}${f(p)}%{transform:translateY(-18px)}${f(p + 0.9)}%{transform:translateY(0)}`;
   hop += '100%{transform:translateY(0)}';
+  // during each hop the swinging arm hides and the raised arm shows, so his hand hits the squares
+  let up = '0%{opacity:0}', dn = '0%{opacity:1}';
+  for (const p of jumps) { up += `${f(p - 0.7)}%{opacity:1}${f(p + 0.7)}%{opacity:0}`; dn += `${f(p - 0.7)}%{opacity:0}${f(p + 0.7)}%{opacity:1}`; }
+  const reachCss = reaches ? `.up,.dn{animation-duration:${LOOP}s;animation-timing-function:step-end;animation-iteration-count:infinite}.up{opacity:0;animation-name:up}.dn{animation-name:dn}@keyframes up{${up}}@keyframes dn{${dn}}` : '';
   const run = `@keyframes run{0%{transform:translateX(-30px)}${runEnd}%{transform:translateX(${W + 30}px)}${runEnd + 0.01}%,100%{transform:translateX(-60px)}}`;
   const book = PERSON ? waddle() : FRAMES ? flipBook() : null, me = book ? book.me : cartoonVan(mode), scale = book ? 1 : 0.6;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -48 ${W + 32} ${groundY + 80}" width="${W + 32}" height="${groundY + 80}">
@@ -127,7 +132,7 @@ function svg(cal, mode) {
 .coin{opacity:0}
 .runner{animation-name:run}
 .hop{animation-name:hop;animation-timing-function:ease-out}
-${book ? book.css : ''}
+${book ? book.css : ''}${reachCss}
 .leg,.arm{transform-box:fill-box;transform-origin:50% 0;animation:swing .32s ease-in-out infinite alternate}
 .leg.back,.arm.front{animation-direction:alternate-reverse}
 @keyframes swing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
