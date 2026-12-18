@@ -97,7 +97,7 @@ function flipBook() {
 function svg(cal, mode) {
   const t = THEMES[mode], weeks = cal.weeks, W = weeks.length * STEP;
   const reaches = !!PERSON && PERSON.includes('class="up"'); // the boy punches up with his hand
-  const gridH = 7 * STEP, groundY = gridH + (reaches ? 98 : 76); // at the top of a hop the hand (or the hair) touches the grid
+  const gridH = 7 * STEP, groundY = gridH + (reaches ? 66 : 76); // at the top of a hop the hand (or the hair) touches the grid
   const runEnd = 90; // percent of the loop when he leaves on the right
   const at = (x) => f(((x + 30) / (W + 60)) * runEnd); // percent when his middle is at x
   let css = '', cells = '', coins = '', jumps = [];
