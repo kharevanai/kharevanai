@@ -83,6 +83,7 @@ const CYCLE = 1.6; // seconds for the whole walk clip, sped up so he runs
 // a quick bob and a side to side tilt.
 const PERSON = process.env.PERSON ? fs.readFileSync(process.env.PERSON, 'utf8') : null;
 function waddle() {
+  if (PERSON.includes('class="lg')) return { css: '', me: `<g transform="scale(.29)">${PERSON}</g>` }; // walks on its own
   return { css: `.kid{transform-box:fill-box;transform-origin:50% 100%;animation:waddle .36s ease-in-out infinite alternate}@keyframes waddle{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-4px) rotate(6deg)}}`,
     me: `<g class="kid"><g transform="scale(.29)">${PERSON}</g></g>` };
 }
