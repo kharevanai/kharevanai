@@ -1,6 +1,6 @@
 // Runner game for the GitHub profile: a cartoon Van runs under the contribution grid,
 // jumps up under every busy week, and the green squares in that week pop out as coins.
-// Original game (Van, 2026-12-17: "cartoon me"), drawn in plain SVG with CSS animation,
+// An original game, drawn in plain SVG with CSS animation,
 // so it moves inside a README <img> the same way the snake does.
 //
 // Usage:
@@ -33,9 +33,9 @@ const THEMES = {
 const GOLD = '#F5C542', CELL = 12, STEP = 16, LOOP = 24; // seconds per run
 const f = (n) => +n.toFixed(2);
 
-// Cartoon Van in the flat cast style Van picked (2026-12-17, the first figure on the character board, C2's
-// Duolingo rules): no outlines, flat colour plus one darker shade, big head, round body, noodle arms and legs,
-// mitten hands. His own look from his profile photo: aviator sunglasses, short black hair, full beard, black tee,
+// Cartoon Van in a flat cartoon style
+// : no outlines, flat colour plus one darker shade, big head, round body, noodle arms and legs,
+// mitten hands. His look: aviator sunglasses, short black hair, full beard, black tee,
 // grey jeans, brown shoes. Origin at the feet, 100 units tall, facing right.
 export function cartoonVan(mode) {
   const C = { skin: '#C68A63', skinS: '#A86F4C', hair: '#1C1A19', beard: '#2B2522', beardS: '#1E1A18',
@@ -72,14 +72,14 @@ export function cartoonVan(mode) {
   </g>`;
 }
 
-// D1 Leo from the 3D cast (Van, 2026-12-17: "D1 kyou nahi liya"): his real walk clip rendered to frames
-// (leo/render.html draws them; leo/leoframes.mjs saves them into leo/frames), played as a flip book so it still moves inside a README <img>.
+// Optional 3D character: a walk clip rendered to frames
+// and played as a flip book so it still moves inside a README <img>.
 // FRAMES env = a folder of f00.webp, f01.webp ... Each frame is 120 by 160, feet at the bottom.
 const FRAMES = process.env.FRAMES ? fs.readdirSync(process.env.FRAMES).filter((n) => /\.(webp|png)$/.test(n)).sort()
   .map((n) => `data:image/${n.endsWith('webp') ? 'webp' : 'png'};base64,` + fs.readFileSync(path.join(process.env.FRAMES, n)).toString('base64')) : null;
 const CYCLE = 1.6; // seconds for the whole walk clip, sped up so he runs
-// A flat cast person (Van, 2026-12-17: the boy with the blue cap from "12 people", people-12 id leo):
-// PERSON env = a file with his SVG from people-12.js (leo/getkid.cjs). He faces us, so he runs with a waddle:
+// A flat cartoon person, the boy in the blue cap:
+// PERSON env = a file with his SVG. He faces us, so he runs with a waddle:
 // a quick bob and a side to side tilt.
 const PERSON = process.env.PERSON ? fs.readFileSync(process.env.PERSON, 'utf8') : null;
 function waddle() {
