@@ -16,11 +16,11 @@
   </picture>
 </p>
 
-<!-- Live: a snake eats my real green squares. snake.yml redraws it every day on the output branch. -->
+<!-- Live: a boy in a blue cap runs under my real green squares. snake.yml redraws it every day on the output branch. -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kharevanai/kharevanai/output/github-contribution-grid-snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/kharevanai/kharevanai/output/github-contribution-grid-snake.svg" width="100%" alt="My GitHub contributions, day by day, with a snake that eats them">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kharevanai/kharevanai/output/runner-dark.svg">
+    <img src="https://raw.githubusercontent.com/kharevanai/kharevanai/output/runner.svg" width="100%" alt="My GitHub contributions, day by day: a boy in a blue cap runs under them and each busy week pops out as coins">
   </picture>
 </p>
 
